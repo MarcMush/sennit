@@ -23,7 +23,7 @@ Marked with `// l10n-ignore:` at the call site. Not outstanding work: each is a 
 | --- | ---: | --- | --- |
 | `apps/weft/android/app/src/main/AndroidManifest.xml` | 124 | `'Sennit'` | the app's own name, never translated. |
 | `apps/weft/lib/app/menus.dart` | 122 | `'Sennit'` | macOS replaces this with the app's own name. |
-| `apps/weft/lib/app/shortcuts.dart` | 889 | `'${value.text}\n'` | the user's own draft with a line break added. |
+| `apps/weft/lib/app/shortcuts.dart` | 919 | `'${value.text}\n'` | the user's own draft with a line break added. |
 | `apps/weft/lib/data/demo_repository.dart` | 1054 | `'Anna Maven'` | demo fixture, never shipped to a real inbox. |
 | `apps/weft/lib/data/demo_repository.dart` | 1083 | `'Konrad Majewski'` | demo fixture, never shipped to a real inbox. |
 | `apps/weft/lib/data/demo_repository.dart` | 1102 | `'Sofia Martinez'` | demo fixture, never shipped to a real inbox. |
@@ -42,8 +42,8 @@ Marked with `// l10n-ignore:` at the call site. Not outstanding work: each is a 
 | `apps/weft/lib/features/chat/emoji_autocomplete.dart` | 400 | `':${suggestion.name}:'` | an emoji shortcode, the same name in every language, as Slack and GitHub use it. |
 | `apps/weft/lib/features/chat/media_gallery.dart` | 332 | `'+${widget.more}'` | a count, the same in every language this app ships; its screen-reader label is translated. |
 | `apps/weft/lib/features/chat/media_window.dart` | 66 | `'Sennit'` | the app's own name, never translated. |
-| `apps/weft/lib/features/chat/thread_indicator.dart` | 104 | `'$title · $count'` | an interpolation of a room name and a count already formatted. |
-| `apps/weft/lib/features/chat/thread_indicator.dart` | 176 | `'$count'` | a bare number, not a sentence. |
+| `apps/weft/lib/features/chat/thread_indicator.dart` | 108 | `'$title · $count'` | an interpolation of a room name and a count already formatted. |
+| `apps/weft/lib/features/chat/thread_indicator.dart` | 180 | `'$count'` | a bare number, not a sentence. |
 | `apps/weft/lib/features/search/search_screen.dart` | 600 | `'${context.l10n.searchIndexingPaused(pending)}\n$reason'` | the second line is the endpoint's own error. |
 | `apps/weft/lib/features/settings/endpoints_screen.dart` | 63 | `'${_settings.getInt('search.embedding_dimensions') ?? 1536}'` | a number in a text field. |
 | `apps/weft/lib/features/settings/mcp_screen.dart` | 305 | `'$entry'` | a machine-readable audit line; its screen-reader label is translated. |
