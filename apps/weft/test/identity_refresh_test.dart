@@ -184,4 +184,62 @@ void main() {
     });
     expect(muted.values.where((m) => m), hasLength(4));
   });
+
+  test(
+    'stored external avatar URLs are dropped when the graph loads',
+    () async {
+      final client = _SignedInClient(
+        'stored-avatars',
+        database: await sdk.MatrixSdkDatabase.init(
+          'stored-avatars',
+          database: await openWeftSqfliteDatabase(inMemoryDatabasePath),
+        ),
+      )..homeserver = Uri.parse('https://matrix.example.org');
+      final db = WeftDatabase.openAt(':memory:');
+      addTearDown(db.dispose);
+      final store = IdentityStore(db);
+
+      const externalId = '@whatsapp_external:example.org';
+      const allowedId = '@whatsapp_allowed:example.org';
+      const localId = '@whatsapp_local:example.org';
+      const homeserverAvatar =
+          'https://matrix.example.org/_matrix/client/v1/media/thumbnail/s/m';
+      const localAvatar = 'file:///tmp/contact.png';
+      NetworkHandle stored(String id, String avatarUrl) => NetworkHandle(
+        id: id,
+        network: ChatNetwork.whatsapp,
+        remoteId: id,
+        matrixUserId: id,
+        displayName: 'Contact $id',
+        avatarUrl: avatarUrl,
+      );
+      for (final handle in [
+        stored(externalId, 'https://cdn.example.org/avatar.png'),
+        stored(allowedId, homeserverAvatar),
+        stored(localId, localAvatar),
+      ]) {
+        store.upsertHandle(handle);
+      }
+
+      final repository = MatrixChatRepository(
+        _OfflineSession(client),
+        store: store,
+      );
+      addTearDown(repository.dispose);
+
+      final external = repository.identityGraph.handleFor(externalId);
+      expect(external, isNotNull);
+      expect(external!.avatarUrl, isNull);
+      expect(external.displayName, 'Contact $externalId');
+      expect(external.remoteId, externalId);
+      expect(
+        repository.identityGraph.handleFor(allowedId)?.avatarUrl,
+        homeserverAvatar,
+      );
+      expect(
+        repository.identityGraph.handleFor(localId)?.avatarUrl,
+        localAvatar,
+      );
+    },
+  );
 }

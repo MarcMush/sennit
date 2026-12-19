@@ -439,7 +439,9 @@ class MatrixChatRepository
           ),
         ),
       ),
-      handles: storedHandles,
+      handles: [
+        for (final handle in storedHandles) _withoutForeignAvatar(handle),
+      ],
       decisions: [
         for (final d in _store?.loadDecisions() ?? const <StoredDecision>[])
           MergeDecision(
@@ -454,6 +456,38 @@ class MatrixChatRepository
           ),
       ],
       idFactory: _idFactory(),
+    );
+  }
+
+  /// Returns [handle] without an avatar URL that points away from the
+  /// homeserver.
+  ///
+  /// An older install or a restored backup can still hold a foreign address in
+  /// `network_handle`, and loading it would fetch an attacker-chosen URL
+  /// whenever the picture is drawn. Inline and local pictures stay. When the
+  /// homeserver is known, every other address is dropped from the loaded
+  /// handle.
+  NetworkHandle _withoutForeignAvatar(NetworkHandle handle) {
+    final url = handle.avatarUrl;
+    if (url == null || url.startsWith('data:') || url.startsWith('file://')) {
+      return handle;
+    }
+    final homeserver = _client.homeserver;
+    if (homeserver == null || homeserver.host.isEmpty) return handle;
+    final uri = Uri.tryParse(url);
+    if (uri != null && isHomeserverUrl(_client, uri)) return handle;
+    return NetworkHandle(
+      id: handle.id,
+      network: handle.network,
+      remoteId: handle.remoteId,
+      matrixUserId: handle.matrixUserId,
+      roomId: handle.roomId,
+      displayName: handle.displayName,
+      avatarUrl: null,
+      phoneE164: handle.phoneE164,
+      email: handle.email,
+      avatarDHash: handle.avatarDHash,
+      unifiedContactId: handle.unifiedContactId,
     );
   }
 
