@@ -18,6 +18,10 @@
   the field's full 24pt height instead of only on its 13pt glyph, and the focus
   ring is painted over the field rather than inset into it, so focusing no
   longer shrinks the button or nudges the contents.
+* `WeftAvatar`, `NetworkGlyph`, `NetworkRail` and `ChatTile` take an image
+  header resolver (`ImageHeaders`) instead of a fixed map. The resolver is
+  called with the image URL, so credentials stay on the server that owns them.
+  `weftImageHeaders` applies the same rule to direct `weftAvatarImage` calls.
 
 ## 0.0.2
 

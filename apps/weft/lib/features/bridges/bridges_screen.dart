@@ -996,7 +996,7 @@ class _NetworkRow extends StatelessWidget {
 
   /// [found]'s bridge with its picture, when Sennit has no network for it.
   final BridgeIdentity? bridge;
-  final Map<String, String>? imageHeaders;
+  final ImageHeaders? imageHeaders;
 
   /// Whether there is any way in at all: a bot to talk to or an API.
   final bool canConnect;

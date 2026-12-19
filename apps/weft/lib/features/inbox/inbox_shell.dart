@@ -313,7 +313,7 @@ class LiveChatTile extends ConsumerWidget {
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
   final bool selected;
-  final Map<String, String>? avatarHeaders;
+  final ImageHeaders? avatarHeaders;
   final Widget? leading;
   final bool? checked;
 

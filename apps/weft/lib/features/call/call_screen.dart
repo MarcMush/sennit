@@ -119,8 +119,8 @@ class CallScreenBody extends StatefulWidget {
   /// Minimises the call — the screen goes away, the call does not.
   final VoidCallback? onClose;
 
-  /// Sent with the avatar request. Matrix media is authenticated.
-  final Map<String, String>? avatarHeaders;
+  /// Returns headers for the avatar fetch. Matrix media is authenticated.
+  final ImageHeaders? avatarHeaders;
 
   @override
   State<CallScreenBody> createState() => _CallScreenBodyState();
@@ -535,7 +535,7 @@ class _VoiceStage extends StatelessWidget {
   const _VoiceStage({required this.session, required this.avatarHeaders});
 
   final CallSession? session;
-  final Map<String, String>? avatarHeaders;
+  final ImageHeaders? avatarHeaders;
 
   @override
   Widget build(BuildContext context) {

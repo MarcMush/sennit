@@ -130,8 +130,14 @@ String? _defaultCountryCode(Ref ref) {
   return stored == null || stored.trim().isEmpty ? null : stored.trim();
 }
 
-/// Auth headers for avatar/media fetches, or null in demo mode or before the
-/// client actually has a token.
+/// Auth headers for a media request, chosen from its URL.
+///
+/// Same shape as `ImageHeaders` in `weft_design`; kept local so this layer
+/// does not import the widget package.
+typedef MediaHeaders = Map<String, String>? Function(String url);
+
+/// Auth headers for avatar/media fetches, chosen from the request URL, or null
+/// in demo mode or before the client actually has a token.
 ///
 /// Deliberately watches [sessionStateProvider] rather than reading
 /// `session.isInitialized` directly. `matrixSessionProvider` returns the same
@@ -149,7 +155,11 @@ String? _defaultCountryCode(Ref ref) {
 /// after `onSoftLogout`'s token refresh, so watching it recomputes the
 /// headers exactly when the token is actually usable — and again if it
 /// changes later.
-final mediaHeadersProvider = Provider<Map<String, String>?>((ref) {
+///
+/// The provider hands back a function of the URL rather than a fixed map, so
+/// every fetch checks its own destination through [mediaAuthHeadersFor]: the
+/// token goes to the homeserver and to no other host.
+final mediaHeadersProvider = Provider<MediaHeaders?>((ref) {
   if (kNoMatrix) return null;
   final state = ref.watch(sessionStateProvider).value;
   switch (state) {
@@ -167,7 +177,11 @@ final mediaHeadersProvider = Provider<Map<String, String>?>((ref) {
   }
   // The token itself, too: a refresh replaces it without changing the state.
   ref.watch(accessTokenProvider);
-  return mediaAuthHeaders(ref.watch(matrixSessionProvider).client);
+  final client = ref.watch(matrixSessionProvider).client;
+  return (url) {
+    final uri = Uri.tryParse(url);
+    return uri == null ? null : mediaAuthHeadersFor(client, uri);
+  };
 });
 
 final chatsProvider = StreamProvider<List<Chat>>((ref) {

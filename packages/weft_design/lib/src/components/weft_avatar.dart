@@ -18,6 +18,22 @@ import 'network_glyph.dart';
 /// default everywhere else — means a [NetworkImage] with the given headers.
 ImageProvider Function(String url)? weftAvatarImageOverride;
 
+/// Headers for one image request, chosen from its URL.
+///
+/// A callback rather than a fixed map so a caller can keep a bearer token on
+/// its own homeserver and send none anywhere else. Inline `data:` and local
+/// `file://` pictures do not call it.
+typedef ImageHeaders = Map<String, String>? Function(String url);
+
+/// The headers [resolve] returns for the network picture at [url], or null
+/// when there is no resolver or the picture is inline `data:` or local
+/// `file://`.
+Map<String, String>? weftImageHeaders(ImageHeaders? resolve, String? url) {
+  if (resolve == null || url == null) return null;
+  if (url.startsWith('data:') || url.startsWith('file://')) return null;
+  return resolve(url);
+}
+
 /// The picture behind an avatar [url].
 ///
 /// A `data:` url is a picture the user chose themselves and is decoded in
@@ -76,10 +92,10 @@ class WeftAvatar extends StatelessWidget {
   final String label;
   final String? imageUrl;
 
-  /// Sent with the image request. Matrix media is authenticated, so avatar
-  /// fetches need the access token or every avatar silently 401s back to
-  /// initials.
-  final Map<String, String>? imageHeaders;
+  /// Returns the headers for fetching [imageUrl], or null for none. Matrix
+  /// media is authenticated, so a homeserver avatar needs the access token;
+  /// the resolver gets the URL so it can keep the token on the homeserver.
+  final ImageHeaders? imageHeaders;
   final double size;
 
   /// Networks backing this chat. More than one draws the merged ring.
@@ -123,6 +139,7 @@ class WeftAvatar extends StatelessWidget {
     final palette = context.palette;
     final ringWidth = _isMerged ? size * 0.055 : 0.0;
     final inner = size - ringWidth * 2;
+    final headers = weftImageHeaders(imageHeaders, imageUrl);
 
     // Initials are always painted; the picture covers them once it loads.
     //
@@ -168,11 +185,11 @@ class WeftAvatar extends StatelessWidget {
             ClipOval(
               child: _AvatarPicture(
                 url: imageUrl!,
-                headers: imageHeaders,
+                headers: headers,
                 image: ResizeImage.resizeIfNeeded(
                   (inner * 3).round(),
                   null,
-                  weftAvatarImage(imageUrl!, headers: imageHeaders),
+                  weftAvatarImage(imageUrl!, headers: headers),
                 ),
                 size: inner,
               ),

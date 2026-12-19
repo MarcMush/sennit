@@ -788,7 +788,7 @@ class _ProfileAvatar extends StatelessWidget {
   });
 
   final Chat chat;
-  final Map<String, String>? headers;
+  final ImageHeaders? headers;
 
   /// Whether the user may change the group's picture: a camera button then
   /// sits on its edge.

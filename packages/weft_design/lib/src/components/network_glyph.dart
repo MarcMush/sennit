@@ -5,7 +5,7 @@ import 'package:weft_domain/weft_domain.dart';
 import '../theme.dart';
 import '../tokens.dart';
 import 'brand_marks.dart';
-import 'weft_avatar.dart' show weftAvatarImage;
+import 'weft_avatar.dart' show ImageHeaders, weftAvatarImage, weftImageHeaders;
 
 /// A network's mark: a rounded-square chip carrying its logo.
 ///
@@ -34,7 +34,7 @@ class NetworkGlyph extends StatelessWidget {
     double size = 24,
     bool selected = false,
     String? semanticsLabel,
-    Map<String, String>? imageHeaders,
+    ImageHeaders? imageHeaders,
   }) : this(
          key: key,
          network: entry.network,
@@ -50,8 +50,8 @@ class NetworkGlyph extends StatelessWidget {
   /// The bridge this chip stands for when Weft has no network for it.
   final BridgeIdentity? bridge;
 
-  /// Sent with the request for [bridge]'s picture.
-  final Map<String, String>? imageHeaders;
+  /// Returns headers for fetching [bridge]'s picture, or null for none.
+  final ImageHeaders? imageHeaders;
   final double size;
   final bool selected;
   final bool showLabel;
@@ -74,6 +74,7 @@ class NetworkGlyph extends StatelessWidget {
     final radius = size * 0.32;
     final label = bridge?.name ?? network.label;
     final avatar = bridge?.avatarUrl;
+    final headers = weftImageHeaders(imageHeaders, avatar);
 
     final chip = AnimatedContainer(
       duration: context.motion.fast,
@@ -95,7 +96,7 @@ class NetworkGlyph extends StatelessWidget {
           // The bridge's own picture fills the chip; the generic glyph shows
           // while it loads and stays if it never does.
           ? Image(
-              image: weftAvatarImage(avatar, headers: imageHeaders),
+              image: weftAvatarImage(avatar, headers: headers),
               width: size,
               height: size,
               fit: BoxFit.cover,

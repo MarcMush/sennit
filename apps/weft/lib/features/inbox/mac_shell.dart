@@ -620,7 +620,7 @@ class _MacInboxShellState extends ConsumerState<MacInboxShell> {
   Widget _conversationList(
     List<Chat> chats,
     String? selectedChatId,
-    Map<String, String>? mediaHeaders,
+    ImageHeaders? mediaHeaders,
     Set<String> selection,
   ) => ListView.builder(
     padding: const EdgeInsets.symmetric(vertical: WeftSpace.xs),

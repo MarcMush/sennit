@@ -377,7 +377,7 @@ class SennitWebController extends Notifier<SennitWebServing> {
     }
     final response = await http.get(
       url,
-      headers: ref.read(mediaHeadersProvider) ?? const {},
+      headers: ref.read(mediaHeadersProvider)?.call(url.toString()) ?? const {},
     );
     if (response.statusCode != 200) return null;
     return base64.encode(response.bodyBytes);

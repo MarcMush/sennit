@@ -73,7 +73,7 @@ class _StatusRing extends StatelessWidget {
   });
 
   final StatusEntry entry;
-  final Map<String, String>? headers;
+  final ImageHeaders? headers;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 

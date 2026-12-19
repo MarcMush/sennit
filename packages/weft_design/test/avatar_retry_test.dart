@@ -76,7 +76,7 @@ void main() {
             ? WeftAvatar(
                 label: 'Anna Maven',
                 imageUrl: 'https://x/a.png',
-                imageHeaders: headers,
+                imageHeaders: headers == null ? null : (_) => headers,
               )
             : const SizedBox.shrink(),
       ),

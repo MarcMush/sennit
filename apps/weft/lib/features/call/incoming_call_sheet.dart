@@ -36,7 +36,7 @@ class IncomingCallSheet extends StatelessWidget {
 
   final CallSession session;
   final CallControls controls;
-  final Map<String, String>? avatarHeaders;
+  final ImageHeaders? avatarHeaders;
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +175,7 @@ class IncomingCallBanner extends StatelessWidget {
 
   final CallSession session;
   final CallControls controls;
-  final Map<String, String>? avatarHeaders;
+  final ImageHeaders? avatarHeaders;
 
   /// Opens the full call surface. Tapping the card answers nothing on its own —
   /// a call is not something to accept by brushing against it.

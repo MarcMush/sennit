@@ -96,8 +96,8 @@ class ChatTile extends StatefulWidget {
   /// Replaces the avatar while the inbox is in selection mode.
   final Widget? leading;
 
-  /// Headers for the avatar fetch — Matrix media is authenticated.
-  final Map<String, String>? avatarHeaders;
+  /// Returns headers for the avatar fetch — Matrix media is authenticated.
+  final ImageHeaders? avatarHeaders;
 
   final Chat chat;
   final VoidCallback onTap;

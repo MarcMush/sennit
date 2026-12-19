@@ -6,6 +6,7 @@ import '../theme.dart';
 import '../tokens.dart';
 import 'network_glyph.dart';
 import 'unread_badge.dart';
+import 'weft_avatar.dart' show ImageHeaders;
 
 /// The left rail: which networks' conversations the inbox shows.
 ///
@@ -38,8 +39,8 @@ class NetworkRail extends StatelessWidget {
   final Map<InboxNetwork, int> unreadByNetwork;
   final double width;
 
-  /// Sent with the request for a bridge's own picture.
-  final Map<String, String>? imageHeaders;
+  /// Returns headers for a bridge's own picture, or null.
+  final ImageHeaders? imageHeaders;
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +152,7 @@ class _RailEntry extends StatefulWidget {
   final int unread;
   final VoidCallback onTap;
   final Duration delay;
-  final Map<String, String>? imageHeaders;
+  final ImageHeaders? imageHeaders;
 
   @override
   State<_RailEntry> createState() => _RailEntryState();

@@ -44,8 +44,8 @@ class AvatarViewer extends ConsumerWidget {
   /// The avatar as the lists hold it: a small square crop.
   final String imageUrl;
 
-  ImageProvider _image(String url, Map<String, String>? headers) =>
-      weftAvatarImage(url, headers: headers);
+  ImageProvider _image(String url, ImageHeaders? headers) =>
+      weftAvatarImage(url, headers: weftImageHeaders(headers, url));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
